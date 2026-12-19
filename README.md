@@ -47,7 +47,7 @@ Runtime proofs are [docs/feature-map.md](docs/feature-map.md). Run them with `ba
 
 ## Version
 
-The pack version is the `VERSION` file (`0.0.5`). History is [CHANGELOG.md](CHANGELOG.md).
+The pack version is the `VERSION` file (`0.0.6`). History is [CHANGELOG.md](CHANGELOG.md).
 
 ## Report an issue
 

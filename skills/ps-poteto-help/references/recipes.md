@@ -7,6 +7,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/ps-poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
 - `/ps-in-your-own-words <long or messy ask>`
 - `/ps-sharpen <the prompt you're about to send>`
+- `/ps-reframe <what you're building, in your own words>`
 - `/ps-poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /ps-how to understand <subsystem>. then use /ps-why to find out why it broke recently.`
 - `/ps-recall my work on <topic> from last week, then read <issue>.`
@@ -34,6 +35,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 ## Review and ship
 
 - `/ps-interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
+- `/ps-no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
 - `/ps-create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/ps-maintain-formal-verification-skill`.
 - `/ps-swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/ps-poteto-mode open the pr. small ordered commits, evidence in the description.`

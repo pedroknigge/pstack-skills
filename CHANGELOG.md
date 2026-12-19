@@ -6,6 +6,28 @@ Versioning: patch bumps `0.0.1` → `0.0.99`, then `0.1.0`.
 
 ## [Unreleased]
 
+## [0.0.6] — 2026-12-19
+
+Sync with the official Cursor pstack plugin **0.15.51** (`cursor/plugins`, folder `pstack/`, commit `aa9d1df`, 2026-12-03 20:00 UTC-6, PR cursor/plugins#1422). Upstream author: Lauren Tan (poteto), MIT; see `LICENSE-UPSTREAM`. Regenerated with `scripts/port-upstream.py` (no script changes needed). Pack is now router + 60 leaves.
+
+### Added
+
+- `ps-no-prose` (upstream `no-prose`, `disable-model-invocation: true`): audit agent-facing prose, encode enforceable rules in code/types/lints/tests, prune survivors by blinded ablation.
+- `ps-reframe` (upstream `reframe`, `disable-model-invocation: true`): teach expert vocabulary for what the operator is building, borrow neighboring-field terms, rewrite their description.
+- `ps-statechart`: Lean 4 proof compilation path (`scripts/lean/`), plus Windows/TLC line-end and process helpers (`janitor.ts`, `kill.ts`). Lean corpus and tests land under `tests/upstream-ps-statechart/` (not installed).
+
+### Changed
+
+- `ps-setup-pstack` / panel defaults: Gemini seat is `gemini-4-neon-xhigh` (migrates older `gemini-4-carbon-*` / `gemini-4-neon-high` panel entries).
+- `ps-poteto-mode` Eval playbook: change-scaled eval sizing, preregistration, paired control and negative-control tasks, ablation, deterministic checks before cross-vendor judging, swapped-order pairwise judging, baseline piloting, repeat trials, transcript adherence and contamination audits, blinded pairs for human-read outputs.
+- `ps-poteto-help` (+ recipes): catalogs `/ps-no-prose` and `/ps-reframe`.
+- `ps-arena`, `ps-statechart` (+ `references/render.md`), and related statechart scripts: upstream text and Lean/Windows fixes.
+- All leaves re-stamped `v0.0.6` / `metadata.version: "0.0.6"`. Router and install proof count: 61 skills.
+
+### Removed (upstream)
+
+- No skills removed.
+
 ## [0.0.5] — 2026-11-18
 
 Sync with the official Cursor pstack plugin **0.15.43** (`cursor/plugins`, folder `pstack/`, commit `2f87c85`, 2026-11-16 18:47 UTC-3, PR cursor/plugins#1249). Upstream author: Lauren Tan (poteto), MIT; see `LICENSE-UPSTREAM`. Regenerated with `scripts/port-upstream.py` (no script changes needed; `worker.md` lives inside the skill folder, so it is copied and installed with `ps-poteto-mode`).
