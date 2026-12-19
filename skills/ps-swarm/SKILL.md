@@ -1,10 +1,10 @@
 ---
 name: ps-swarm
-description: "v0.0.5. Fan out N parallel workers, drain them, and return one report. Use for /ps-swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
+description: "v0.0.6. Fan out N parallel workers, drain them, and return one report. Use for /ps-swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "0.0.5"
+  version: "0.0.6"
   author: pedroknigge
 ---
 

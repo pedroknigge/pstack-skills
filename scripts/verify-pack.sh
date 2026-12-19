@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 EVIDENCE="${VERIFY_EVIDENCE:-$ROOT/verify-evidence.md}"
-EXPECTED_SKILLS=59
+EXPECTED_SKILLS=61
 VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
 MAP="$ROOT/docs/feature-map.md"
 SCRATCH="$(mktemp -d "${TMPDIR:-/tmp}/verify-pack.XXXXXX")"

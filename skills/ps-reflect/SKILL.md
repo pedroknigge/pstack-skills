@@ -1,10 +1,10 @@
 ---
 name: ps-reflect
-description: "v0.0.5. Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
+description: "v0.0.6. Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "0.0.5"
+  version: "0.0.6"
   author: pedroknigge
 ---
 

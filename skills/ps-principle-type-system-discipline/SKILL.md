@@ -1,10 +1,10 @@
 ---
 name: ps-principle-type-system-discipline
-description: "v0.0.5. Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
+description: "v0.0.6. Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "0.0.5"
+  version: "0.0.6"
   author: pedroknigge
 ---
 

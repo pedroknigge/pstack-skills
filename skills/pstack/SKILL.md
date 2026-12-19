@@ -1,9 +1,9 @@
 ---
 name: pstack
-description: "v0.0.5. Parent router for the pstack-skills pack. Use for /pstack, /ps, or when you need to pick which pstack leaf to run. Lists every ps-* skill and when to use it. Also use when the user says report this to pstack, file a pstack issue, sugerí mejora al skill, dogfood, blindtest, probar pstack en un repo random, or asks for a pstack report / HTML / dashboard. Public port of the Cursor pstack plugin; this GitHub repo is not published by poteto or Cursor. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
+description: "v0.0.6. Parent router for the pstack-skills pack. Use for /pstack, /ps, or when you need to pick which pstack leaf to run. Lists every ps-* skill and when to use it. Also use when the user says report this to pstack, file a pstack issue, sugerí mejora al skill, dogfood, blindtest, probar pstack en un repo random, or asks for a pstack report / HTML / dashboard. Public port of the Cursor pstack plugin; this GitHub repo is not published by poteto or Cursor. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
 license: MIT
 metadata:
-  version: "0.0.5"
+  version: "0.0.6"
   author: pedroknigge
 ---
 
@@ -205,6 +205,15 @@ No skills added or removed. `ps-how` and `ps-why` are now one-file skills (a sin
 ### Changed in 0.0.5 (upstream pstack 0.15.43)
 
 No skills added or removed. `ps-poteto-mode` ships `skills/ps-poteto-mode/worker.md` (every spawned agent's kickoff starts with `Read <path>/worker.md before anything else.`, `<path>` = the installed `ps-poteto-mode` folder) and drops the Orchestrate playbook. `ps-architect` and `ps-reflect` are one-file skills with no subagent panels. Routing is Opus-first and capped at `xhigh`; rerun `/ps-setup-pstack` if your rule lacks `# defaults: 3`.
+
+### Added in 0.0.6 (upstream pstack 0.15.51)
+
+| Skill | When to use |
+|---|---|
+| `ps-no-prose` | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Manual invoke only (`/ps-no-prose`). |
+| `ps-reframe` | Teach the expert words for what the operator is building, borrow words from neighboring fields, then rewrite their description with them. Manual invoke only (`/ps-reframe`). |
+
+Also: Gemini panel seat defaults to `gemini-4-neon-xhigh`; `ps-statechart` gains Lean 4 proof compilation; Eval playbook adds change-scaled controls.
 
 ## After you pick
 

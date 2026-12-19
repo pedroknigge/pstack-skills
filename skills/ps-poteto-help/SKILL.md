@@ -1,10 +1,10 @@
 ---
 name: ps-poteto-help
-description: "v0.0.5. Guides users through pstack setup, /ps-poteto-mode, and picking the skill, playbook, or principle for a task. Type /ps-poteto-help with a question. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
+description: "v0.0.6. Guides users through pstack setup, /ps-poteto-mode, and picking the skill, playbook, or principle for a task. Type /ps-poteto-help with a question. If the leading version is not the latest in VERSION / changelog, update the skill before using it."
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "0.0.5"
+  version: "0.0.6"
   author: pedroknigge
 ---
 
@@ -72,6 +72,7 @@ The default answer is `/ps-poteto-mode`, which runs most of the others when its 
 | Do any non-trivial task with rigor | [`/ps-poteto-mode`](../ps-poteto-mode/SKILL.md) |
 | Check that the agent understood their goal and the problem before it starts | [`/ps-in-your-own-words`](../ps-in-your-own-words/SKILL.md) |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/ps-sharpen`](../ps-sharpen/SKILL.md) |
+| Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/ps-reframe`](../ps-reframe/SKILL.md) |
 | Know how code works now, or where new code should live | [`/ps-how`](../ps-how/SKILL.md) |
 | Know why code is shaped this way, or where a number came from | [`/ps-why`](../ps-why/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/ps-teach`](../ps-teach/SKILL.md) |
@@ -93,7 +94,7 @@ The default answer is `/ps-poteto-mode`, which runs most of the others when its 
 | Bring a verification skill and its feature map back in line with the app | [`/ps-maintain-verification-skill`](../ps-maintain-verification-skill/SKILL.md) |
 | Formally verify a race, invariant, or other property that tests rarely reach | [`/ps-create-formal-verification-skill`](../ps-create-formal-verification-skill/SKILL.md) |
 | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/ps-maintain-formal-verification-skill`](../ps-maintain-formal-verification-skill/SKILL.md) |
-| Show a PM or designer what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`/ps-statechart`](../ps-statechart/SKILL.md) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/ps-statechart`](../ps-statechart/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`/ps-benchmark-checklist`](../ps-benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/ps-figure-it-out`](../ps-figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/ps-show-me-your-work`](../ps-show-me-your-work/SKILL.md) |
@@ -101,6 +102,7 @@ The default answer is `/ps-poteto-mode`, which runs most of the others when its 
 | Turn their own working habits into a personal mode skill | [`/ps-automate-me`](../ps-automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/ps-reflect`](../ps-reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/ps-correct`](../ps-correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/ps-no-prose`](../ps-no-prose/SKILL.md) |
 | Build a page whose buttons wake a Grok Bot over a webhook | [`/ps-make-bot-ui`](../ps-make-bot-ui/SKILL.md) |
 | Find their way around pstack | `/ps-poteto-help` |
 
@@ -113,6 +115,7 @@ Close calls:
 - `/ps-interrogate` reviews the diff. `/ps-blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/ps-recall` rebuilds context across recent chats. `/ps-ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `/ps-figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
+- `/ps-correct` starts from recurring agent mistakes and encodes fixes. `/ps-no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Not in pstack:
 
