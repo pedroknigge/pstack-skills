@@ -2,7 +2,10 @@
 # Install the pstack-skills pack (parent pstack + every ps-* leaf)
 # into detected agent skill dirs.
 # `npx skills add pedroknigge/pstack-skills -g -y` is the primary path;
-# this script covers ~/.agents/skills plus Claude, Grok, and Gemini/AGY trees.
+# this script covers ~/.agents/skills (Cursor, fx, and other Agent Skills
+# hosts) plus Claude, Grok, and Gemini/AGY trees. fx 0.0.21 reads
+# ~/.agents/skills and ~/.fx/skills; this script writes ~/.agents/skills
+# only, so a second copy under ~/.fx/skills would make $pstack load neither.
 set -euo pipefail
 
 REPO_URL="${PSTACK_SKILLS_REPO:-https://github.com/pedroknigge/pstack-skills.git}"
@@ -25,7 +28,8 @@ Usage: ./install.sh [--global|--project] [--uninstall] [--help]
 
 Copies every folder in skills/ (pstack parent + ps-* leaves, including
 parent references/ and scripts/) into each detected agent skill directory.
-Idempotent: destination folders are replaced.
+Always writes .agents/skills, which fx reads. Invoke in fx with \$pstack
+or \$ps-<slug>. Idempotent: destination folders are replaced.
 EOF
 }
 
@@ -90,8 +94,10 @@ remove_skill() {
 }
 
 # Print skill-parent dirs that should receive the whole pack.
-# Always: Cursor/agents path (~/.agents/skills). Also Claude, Grok,
-# Cursor ~/.cursor/skills, Gemini, and AGY trees when those hosts exist.
+# Always: .agents/skills (Cursor, fx, and other Agent Skills hosts).
+# Also Claude, Grok, Cursor ~/.cursor/skills, Gemini, and AGY trees
+# when those hosts exist. Do not also write ~/.fx/skills: fx treats
+# the same name in two roots as a duplicate, and $name then loads neither.
 skill_parents() {
   if [[ "$MODE" == "global" ]]; then
     printf '%s\n' "${base}/.agents/skills"
@@ -167,4 +173,5 @@ done < <(unique_parents)
 
 echo "copied ${copied} skill dir(s) (${skill_count} skills × destinations)"
 echo "generic: ${base}/.agents/skills/{pstack,ps-*}"
+echo "fx: reads ${base}/.agents/skills; invoke with \$pstack or \$ps-<slug>"
 echo "or: npx skills add pedroknigge/${PACK_NAME} -g -y"

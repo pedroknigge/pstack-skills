@@ -24,11 +24,13 @@ add_parent() {
 }
 
 add_parent "${root}/.agents/skills"
+add_parent "${root}/.fx/skills"
 add_parent "${root}/.claude/skills"
 add_parent "${root}/.cursor/skills"
 add_parent "${root}/.grok/skills"
 if [[ "$explicit" -eq 0 ]]; then
   add_parent "${HOME}/.agents/skills"
+  add_parent "${HOME}/.fx/skills"
   add_parent "${HOME}/.claude/skills"
   add_parent "${HOME}/.cursor/skills"
   add_parent "${HOME}/.grok/skills"

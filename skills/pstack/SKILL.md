@@ -9,7 +9,7 @@ metadata:
 
 # pstack
 
-Parent router for this pack. Aliases: `/pstack`, `/ps`.
+Parent router for this pack. Aliases: `/pstack`, `/ps`. On fx, invoke `$pstack` or `$ps`.
 
 This repo is a **public port** of the **Cursor pstack plugin** (not an official GitHub repo from poteto or Cursor). Leaf skills keep poteto/pstack meaning and live under `ps-*` so they do not collide with other skill names.
 

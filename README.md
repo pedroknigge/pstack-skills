@@ -21,7 +21,7 @@ npx skills add pedroknigge/pstack-skills -g -y
 
 `-g` installs globally. Omit `-g` to install into the current repo only. `-y` skips prompts.
 
-`./install.sh` copies every folder under `skills/` into each agent skill directory that exists on this machine. The default scope is your home directory.
+`./install.sh` copies every folder under `skills/` into each agent skill directory that exists on this machine. The default scope is your home directory. It always writes `.agents/skills`, which [fx](https://fx.sh/docs/capabilities/skills) reads (`~/.agents/skills` globally, `.agents/skills` in a project).
 
 ```bash
 ./install.sh
@@ -39,7 +39,11 @@ Update a global install with `npx skills update pstack-skills -g -y`. After a re
 
 ## Invoke
 
-Use `/pstack` or `/ps` when you have not named a leaf. Use `/ps-<slug>` when you have. Routing for every leaf is [skills/pstack/SKILL.md](skills/pstack/SKILL.md).
+Use `/pstack` or `/ps` when you have not named a leaf. Use `/ps-<slug>` when you have. On [fx](https://fx.sh/docs/capabilities/skills), invoke `$pstack` or `$ps-<slug>`. Routing for every leaf is [skills/pstack/SKILL.md](skills/pstack/SKILL.md).
+
+fx 0.0.21 loads skills from `.fx/skills` and `.agents/skills` (project and home). Keep one copy of each name: a duplicate in `~/.fx/skills` and `~/.agents/skills` makes `$pstack` load neither. Prefer the `.agents/skills` copy that `./install.sh` writes. `/skills install` writes `~/.fx/skills`; use that path only when `.agents/skills` does not already hold this pack.
+
+This pack is a public port of the Cursor pstack plugin (poteto / Lauren Tan). Leaf text keeps that upstream meaning. Several workflow skills (`ps-arena`, `ps-how`, `ps-swarm`, `ps-interrogate`, `ps-poteto-mode`, `ps-setup-pstack`) name Cursor Task subagents, `subagent_type` values such as `poteto-agent` and `comment-sicko`, `~/.cursor/rules/pstack-models.mdc`, AskQuestion, Custom Modes, and Cursor transcripts. fx has named subagents with optional `model` and `effort`, and `fx ask` waits for them. Map a Cursor Task spawn to an fx subagent when the host can do that work. Skip a Cursor-only step with a one-line note. `fx ask --no-save` cannot start subagents.
 
 ## Feature map
 

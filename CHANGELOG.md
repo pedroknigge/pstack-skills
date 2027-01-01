@@ -6,6 +6,10 @@ Versioning: patch bumps `0.0.1` → `0.0.99`, then `0.1.0`.
 
 ## [Unreleased]
 
+### Added
+
+- fx (Vercel, stable 0.0.21) reads the `.agents/skills` tree that `./install.sh` already writes. Install messages name fx and `$pstack`. Sibling detection also scans `.fx/skills` and `~/.fx/skills`. README documents `$pstack` / `$ps-<slug>` and Cursor-only gaps (Task subagents, model rules, AskQuestion). Upstream poteto attribution stays on the skill text.
+
 ## [0.0.6] — 2026-12-19
 
 Sync with the official Cursor pstack plugin **0.15.51** (`cursor/plugins`, folder `pstack/`, commit `aa9d1df`, 2026-12-03 20:00 UTC-6, PR cursor/plugins#1422). Upstream author: Lauren Tan (poteto), MIT; see `LICENSE-UPSTREAM`. Regenerated with `scripts/port-upstream.py` (no script changes needed). Pack is now router + 60 leaves.

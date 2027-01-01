@@ -195,6 +195,26 @@ class Bridges(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("ArkGate: detected", r.stdout)
 
+    def test_detect_fx_skills_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = Path(tmp, ".fx", "skills", "documentation-manager")
+            skill.mkdir(parents=True)
+            (skill / "SKILL.md").write_text(
+                "---\nname: documentation-manager\ndescription: fixture\n---\n",
+                encoding="utf-8",
+            )
+            r = run([str(SCRIPTS / "ps-detect-siblings.sh"), tmp])
+            parent = run([str(PARENT_SCRIPTS / "ps-detect-siblings.sh"), tmp])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Docs: detected", r.stdout)
+        self.assertEqual(parent.returncode, 0, parent.stderr)
+        self.assertEqual(parent.stdout, r.stdout)
+
+    def test_detect_scripts_stay_in_sync(self) -> None:
+        left = (SCRIPTS / "ps-detect-siblings.sh").read_text(encoding="utf-8")
+        right = (PARENT_SCRIPTS / "ps-detect-siblings.sh").read_text(encoding="utf-8")
+        self.assertEqual(left, right)
+
 
 class DogfoodCycle(unittest.TestCase):
     def test_docs_and_eval_stub(self) -> None:
@@ -224,6 +244,9 @@ class DogfoodCycle(unittest.TestCase):
         self.assertIn("scripts/check-pack.py", text)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("docs/release-checklist.md", readme)
+        self.assertIn("$pstack", readme)
+        self.assertIn("$ps-<slug>", readme)
+        self.assertIn(".agents/skills", readme)
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("release-checklist.md", changelog)
 
