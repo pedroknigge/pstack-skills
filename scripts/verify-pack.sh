@@ -201,6 +201,14 @@ PY
     fail "global install: $(join_causes "${causes[@]}")"
     return
   fi
+  if ! grep -F -q 'fx:' "$log" || ! grep -F -q '$pstack' "$log"; then
+    fail "global install: install log does not name fx and \$pstack -> fix: print an fx line from install.sh that names \$pstack"
+    return
+  fi
+  if [[ -d "$home/.fx/skills/pstack" ]]; then
+    fail "global install: install.sh wrote $home/.fx/skills/pstack -> fix: write ~/.agents/skills only so fx does not see duplicate skill names"
+    return
+  fi
   ran=1
   pass "global install"
 }
@@ -287,11 +295,28 @@ prove_report() {
 }
 
 prove_siblings() {
-  local out rc=0 expected
+  local out rc=0 expected fx_tree fx_out fx_rc=0 parent_out parent_rc=0
   out="$(bash "$ROOT/scripts/ps-detect-siblings.sh" "$ROOT" 2>&1)" || rc=$?
   expected="$(printf '%s\n' "ArkGate: none" "Orderfield: none" "Docs: none" "Vibe-proof: none")"
   if [[ "$rc" -ne 0 || "$out" != "$expected" ]]; then
     fail "ps-detect-siblings: exit ${rc}, output \`${out//$'\n'/ }\` -> fix: on this repo scripts/ps-detect-siblings.sh must print ArkGate, Orderfield, Docs, and Vibe-proof as none and exit 0"
+    return
+  fi
+  if ! cmp -s "$ROOT/scripts/ps-detect-siblings.sh" "$ROOT/skills/pstack/scripts/ps-detect-siblings.sh"; then
+    fail "ps-detect-siblings: scripts/ps-detect-siblings.sh and skills/pstack/scripts/ps-detect-siblings.sh differ -> fix: keep the parent copy identical to scripts/ps-detect-siblings.sh"
+    return
+  fi
+  fx_tree="$SCRATCH/fx-siblings"
+  mkdir -p "$fx_tree/.fx/skills/documentation-manager"
+  printf '%s\n' '---' 'name: documentation-manager' 'description: sibling fixture' '---' '' '# Docs' >"$fx_tree/.fx/skills/documentation-manager/SKILL.md"
+  fx_out="$(bash "$ROOT/scripts/ps-detect-siblings.sh" "$fx_tree" 2>&1)" || fx_rc=$?
+  parent_out="$(bash "$ROOT/skills/pstack/scripts/ps-detect-siblings.sh" "$fx_tree" 2>&1)" || parent_rc=$?
+  if [[ "$fx_rc" -ne 0 || "$fx_out" != *"Docs: detected"* ]]; then
+    fail "ps-detect-siblings: .fx/skills fixture exit ${fx_rc}, output \`${fx_out//$'\n'/ }\` -> fix: scan .fx/skills so a sibling installed for fx is detected"
+    return
+  fi
+  if [[ "$parent_rc" -ne 0 || "$parent_out" != "$fx_out" ]]; then
+    fail "ps-detect-siblings: parent copy exit ${parent_rc}, output \`${parent_out//$'\n'/ }\` -> fix: keep skills/pstack/scripts/ps-detect-siblings.sh in sync"
     return
   fi
   ran=1
