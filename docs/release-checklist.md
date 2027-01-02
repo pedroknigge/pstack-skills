@@ -25,3 +25,9 @@ Do **not** SSH to those machines from a cloud agent. Pedro (or Pstacky on a Mac 
 ## After install
 
 Dogfood again on a public repo you do not know ([dogfood-cycle.md](dogfood-cycle.md)). Findings stay on `pedroknigge/pstack-skills` via HITL `scripts/ps-issue.sh`.
+
+## Project site
+
+The public page is static files in `site/`. GitHub Pages publishes them from `.github/workflows/pages.yml` after Pages Source is set to GitHub Actions. Check the site with `python3 tests/test_site.py`.
+
+If Pedro later connects a Vercel project, Vercel can run that same command as its `buildCommand` and use `site` as the output directory. Do not switch hosting or remove the GitHub Actions workflow for that optional check.

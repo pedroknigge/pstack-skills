@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pstack-skills — Installable port of Cursor pstack Agent Skills</title>
+  <meta name="description" content="pstack-skills is Pedro Knigge's installable port of Cursor pstack Agent Skills for coding agents that read skill folders, with a pstack router and ps-* leaves.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://pedroknigge.github.io/pstack-skills/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+  <link rel="sitemap" type="application/xml" href="https://pedroknigge.github.io/pstack-skills/sitemap.xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="pstack-skills">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://pedroknigge.github.io/pstack-skills/">
+  <meta property="og:title" content="pstack-skills — Installable port of Cursor pstack Agent Skills">
+  <meta property="og:description" content="pstack-skills is Pedro Knigge's installable port of Cursor pstack Agent Skills for coding agents that read skill folders, with a pstack router and ps-* leaves.">
+  <meta property="og:image" content="https://pedroknigge.github.io/pstack-skills/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="pstack-skills: installable port of Cursor pstack Agent Skills">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="pstack-skills — Installable port of Cursor pstack Agent Skills">
+  <meta name="twitter:description" content="pstack-skills is Pedro Knigge's installable port of Cursor pstack Agent Skills for coding agents that read skill folders, with a pstack router and ps-* leaves.">
+  <meta name="twitter:image" content="https://pedroknigge.github.io/pstack-skills/assets/og.png">
+  <meta name="twitter:image:alt" content="pstack-skills: installable port of Cursor pstack Agent Skills">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://pedroknigge.github.io/pstack-skills/#website",
+        "url": "https://pedroknigge.github.io/pstack-skills/",
+        "name": "pstack-skills",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://pedroknigge.github.io/pstack-skills/#webpage",
+        "url": "https://pedroknigge.github.io/pstack-skills/",
+        "name": "pstack-skills — Installable port of Cursor pstack Agent Skills",
+        "isPartOf": {"@id": "https://pedroknigge.github.io/pstack-skills/#website"},
+        "about": {"@id": "https://pedroknigge.github.io/pstack-skills/#software"},
+        "inLanguage": "en",
+        "dateModified": "2027-01-02"
+      },
+      {
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        "@id": "https://pedroknigge.github.io/pstack-skills/#software",
+        "name": "pstack-skills",
+        "description": "Installable Agent Skills pack that ports the Cursor pstack plugin. Parent router pstack plus ps-* leaf skills. Public port by Pedro Knigge, not an official poteto or Cursor release.",
+        "url": "https://pedroknigge.github.io/pstack-skills/",
+        "image": "https://pedroknigge.github.io/pstack-skills/assets/og.png",
+        "applicationCategory": "DeveloperApplication",
+        "softwareVersion": "0.0.6",
+        "codeRepository": "https://github.com/pedroknigge/pstack-skills",
+        "license": "https://opensource.org/license/mit",
+        "isAccessibleForFree": true,
+        "author": {"@type": "Person", "name": "Pedro Knigge", "url": "https://github.com/pedroknigge"},
+        "sameAs": ["https://github.com/pedroknigge/pstack-skills"],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://pedroknigge.github.io/pstack-skills/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is pstack-skills?",
+            "acceptedAnswer": {"@type": "Answer", "text": "pstack-skills is an installable Agent Skills pack. The parent router is pstack. Each leaf folder is ps-*. Upstream origin is the Cursor pstack plugin (poteto / Lauren Tan). This repository is the public port by Pedro Knigge."}
+          },
+          {
+            "@type": "Question",
+            "name": "Is this an official Cursor or poteto release?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No. This repository is Pedro Knigge's public port of the Cursor pstack plugin (poteto / Lauren Tan). It is not a poteto or Cursor release. The upstream plugin is not an official public GitHub repo yet. Skill text keeps poteto and pstack meaning."}
+          },
+          {
+            "@type": "Question",
+            "name": "How does the pstack router work?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Use /pstack or /ps when you have not named a leaf. Use /ps-<slug> when you have. On fx, invoke $pstack or $ps-<slug>. The parent lists every ps-* skill and when to use it. If you already named a leaf, run that leaf."}
+          },
+          {
+            "@type": "Question",
+            "name": "Can I install it into one project?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes. npx skills add pedroknigge/pstack-skills -g -y installs globally. Omit -g to install into the current repo only. ./install.sh --project installs under the current workspace."}
+          },
+          {
+            "@type": "Question",
+            "name": "How do I update or remove it?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Update a global install with npx skills update pstack-skills -g -y. Remove an install.sh copy with ./install.sh --uninstall."}
+          },
+          {
+            "@type": "Question",
+            "name": "Which agents can load this pack?",
+            "acceptedAnswer": {"@type": "Answer", "text": "./install.sh writes every folder under skills/ once to .agents/skills, which fx reads. Claude Code gets an adapter symlink when Claude is present. Antigravity reads .agents/skills. Other harness folders are left alone."}
+          },
+          {
+            "@type": "Question",
+            "name": "What does this pack not include?",
+            "acceptedAnswer": {"@type": "Answer", "text": "This pack does not ship Cursor /create-skill or cursor-team-kit skills. poteto-agent and Comment Sicko are Cursor plugin subagents, not folders in this pack. Several workflow skills name Cursor Task subagents and other Cursor-only steps."}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./">pstack-skills</a>
+      <nav class="site" aria-label="Page">
+        <a href="#what">What it is</a>
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#skills">Skills</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/pedroknigge/pstack-skills">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap">
+    <section class="hero" id="hero">
+      <h1>Installable port of Cursor pstack Agent Skills</h1>
+      <p class="lede">pstack-skills is an installable Agent Skills pack for developers who want Cursor pstack workflows in coding agents that read skill folders. The parent router is <code>pstack</code>. Each leaf folder is <code>ps-*</code>.</p>
+      <p class="banner">This is Pedro Knigge's public port of the Cursor pstack plugin (poteto / Lauren Tan). It is not an official poteto or Cursor release.</p>
+      <p>Install globally:</p>
+      <div class="cmd">
+        <pre id="install-cmd">npx skills add pedroknigge/pstack-skills -g -y</pre>
+        <button class="copy" type="button" data-copy="install-cmd">Copy</button>
+      </div>
+      <p class="actions">
+        <a href="https://github.com/pedroknigge/pstack-skills">View the repository</a>
+        <a href="#install">Install and first use</a>
+        <a href="llms.txt">llms.txt</a>
+      </p>
+    </section>
+
+    <section id="what">
+      <h2>What is pstack-skills?</h2>
+      <p>pstack-skills is an installable Agent Skills pack that ports the Cursor pstack plugin into folders coding agents can load. The parent skill is the pstack router; each leaf is a ps-* skill. Developers use it when they want poteto pstack workflows in Cursor-compatible agents, Claude Code, fx, Antigravity, or another host that reads Agent Skills.</p>
+      <p class="note">Skill text, playbooks, and principles in this pack are a port of those Desktop leaves. Names are rewritten to <code>ps-*</code>. Meaning is preserved. Packaging for this repo is MIT, Copyright (c) 2026 Pedro Knigge. Upstream skill text remains under the upstream MIT notice in LICENSE-UPSTREAM, Copyright (c) 2026 Lauren Tan.</p>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>Install the pack globally or into one project. The documented registry command is <code>npx skills add pedroknigge/pstack-skills -g -y</code>.</li>
+        <li><code>./install.sh</code> writes every folder under <code>skills/</code> once to <code>.agents/skills</code>. Claude Code gets a <code>~/.claude/skills/&lt;name&gt;</code> adapter symlink when Claude is present.</li>
+        <li>Invoke <code>/pstack</code> or <code>/ps</code> when you have not named a leaf. Invoke <code>/ps-&lt;slug&gt;</code> when you have. On fx, invoke <code>$pstack</code> or <code>$ps-&lt;slug&gt;</code>.</li>
+        <li>The agent reads the chosen leaf's <code>SKILL.md</code> in full before acting. The parent routes; the leaf does the work.</li>
+      </ol>
+    </section>
+
+    <section id="example">
+      <h2>Example</h2>
+      <p>From the README: use <code>/pstack</code> or <code>/ps</code> when you have not named a leaf. Use <code>/ps-how</code> when you want a code walkthrough before changing something. Routing for every leaf is in <a href="https://github.com/pedroknigge/pstack-skills/blob/main/skills/pstack/SKILL.md">skills/pstack/SKILL.md</a>.</p>
+      <pre>Use /pstack or /ps when you have not named a leaf.
+Use /ps-&lt;slug&gt; when you have.
+On fx, invoke $pstack or $ps-&lt;slug&gt;.</pre>
+    </section>
+
+    <section id="install">
+      <h2>Install and first use</h2>
+      <p>Paste this into your coding agent:</p>
+      <pre>Install the pstack-skills pack from https://github.com/pedroknigge/pstack-skills.
+Follow skill install contract v1: write one real copy of each skill under .agents/skills
+(folder name = frontmatter name), add a Claude Code adapter symlink only when Claude is
+present, and write nothing under .fx/skills or other harness skill folders.
+Then run ./install.sh doctor and report the result. Do not publish, tag, or file an issue.</pre>
+      <p>Per-platform commands:</p>
+      <div class="cmd">
+        <pre id="install-cmd-2">npx skills add pedroknigge/pstack-skills -g -y</pre>
+        <button class="copy" type="button" data-copy="install-cmd-2">Copy</button>
+      </div>
+      <p><code>-g</code> installs globally. Omit <code>-g</code> to install into the current repo only. <code>-y</code> skips prompts.</p>
+      <p><code>./install.sh</code> writes every folder under <code>skills/</code> once to <code>.agents/skills</code>, which fx reads (<code>~/.agents/skills</code> globally, <code>.agents/skills</code> in a project). The default scope is your home directory.</p>
+      <pre>./install.sh
+./install.sh --project
+./install.sh --uninstall
+./install.sh doctor
+./install.sh doctor --fix
+./install.sh doctor --json</pre>
+      <p>Antigravity reads <code>.agents/skills</code>. The registry form that names those agents is:</p>
+      <pre>npx skills add pedroknigge/pstack-skills -g -y -a antigravity -a antigravity-cli</pre>
+      <p>Update a global install with <code>npx skills update pstack-skills -g -y</code>.</p>
+      <h3>First use</h3>
+      <p>After install, invoke <code>/pstack</code> or <code>/ps</code> to pick a leaf, or invoke a named leaf such as <code>/ps-setup-pstack</code> to configure models and budget. fx 0.0.21 loads skills from <code>.fx/skills</code> and <code>.agents/skills</code>. Keep one copy of each name.</p>
+    </section>
+
+    <section id="when">
+      <h2>When to use it, and how it differs</h2>
+      <p>Use this pack when you want pstack skills as an installable Agent Skills pack for agents that read skill folders, including hosts other than the Cursor pstack plugin. Use <code>/pstack</code> when you know you want pstack rigor but not which leaf, when you are new to the pack, or when a request names several jobs.</p>
+      <h3>This public port and the upstream Cursor pstack plugin</h3>
+      <p>Upstream origin is the Cursor pstack plugin (poteto / Lauren Tan). That plugin is not an official public GitHub repo yet. This repository is the public port by Pedro Knigge. Do not treat it as a poteto or Cursor release. Leaf text keeps upstream meaning. Do not strip license or attribution from skill text.</p>
+      <h3>Router and leaf skills</h3>
+      <p>The parent router is <code>pstack</code> (aliases <code>/pstack</code>, <code>/ps</code>). Each leaf folder is <code>ps-*</code>. If the user already named a leaf, run that leaf. Do not re-route through the parent first. The parent lists every <code>ps-*</code> skill and when to use it.</p>
+      <h3>Limits</h3>
+      <ul>
+        <li>Several workflow skills name Cursor Task subagents, <code>subagent_type</code> values such as <code>poteto-agent</code> and <code>comment-sicko</code>, <code>~/.cursor/rules/pstack-models.mdc</code>, AskQuestion, Custom Modes, and Cursor transcripts. Map a Cursor Task spawn to an fx subagent when the host can do that work. Skip a Cursor-only step with a one-line note.</li>
+        <li>Built-ins this pack does not ship: Cursor <code>/create-skill</code>, and <code>cursor-team-kit</code> skills. <code>poteto-agent</code> and Comment Sicko are Cursor plugin subagents, not folders in this pack.</li>
+        <li>A duplicate of the same skill name in <code>~/.fx/skills</code> and <code>~/.agents/skills</code> makes <code>$pstack</code> load neither.</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills in this pack</h2>
+      <p>The current tree has the <code>pstack</code> router and 60 <code>ps-*</code> leaves (61 skills). The full when-to-use map is <a href="https://github.com/pedroknigge/pstack-skills/blob/main/skills/pstack/SKILL.md">skills/pstack/SKILL.md</a>. Runtime proofs are <a href="https://github.com/pedroknigge/pstack-skills/blob/main/docs/feature-map.md">docs/feature-map.md</a>.</p>
+
+      <div class="skill-group">
+        <h3>Entry and style</h3>
+        <ul>
+          <li><code>ps-poteto-mode</code></li>
+          <li><code>ps-setup-pstack</code></li>
+          <li><code>ps-automate-me</code></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Understand</h3>
+        <ul>
+          <li><code>ps-how</code></li>
+          <li><code>ps-why</code></li>
+          <li><code>ps-recall</code></li>
+          <li><code>ps-blast-radius</code></li>
+          <li><code>ps-teach</code></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Design and parallelism</h3>
+        <ul>
+          <li><code>ps-architect</code></li>
+          <li><code>ps-arena</code></li>
+          <li><code>ps-swarm</code></li>
+          <li><code>ps-interrogate</code></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Workflow</h3>
+        <ul>
+          <li><code>ps-figure-it-out</code></li>
+          <li><code>ps-show-me-your-work</code></li>
+          <li><code>ps-reflect</code></li>
+          <li><code>ps-tdd</code></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Verification</h3>
+        <ul>
+          <li><code>ps-create-verification-skill</code></li>
+          <li><code>ps-maintain-verification-skill</code></li>
+          <li><code>ps-create-formal-verification-skill</code></li>
+          <li><code>ps-maintain-formal-verification-skill</code></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Prose and review</h3>
+        <ul>
+          <li><code>ps-unslop</code></li>
+          <li><code>ps-bro</code></li>
+          <li><code>ps-technical-writing</code></li>
+          <li><code>ps-no-comments</code></li>
+          <li><code>ps-no-prose</code></li>
+          <li><code>ps-reframe</code></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Principles</h3>
+        <p class="note">Named principle leaves such as <code>ps-principle-prove-it-works</code>, <code>ps-principle-model-the-domain</code>, and <code>ps-principle-guard-the-context-window</code>. Read the matching leaf in full.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>What is pstack-skills?</summary>
+        <p>pstack-skills is an installable Agent Skills pack. The parent router is pstack. Each leaf folder is ps-*. Upstream origin is the Cursor pstack plugin (poteto / Lauren Tan). This repository is the public port by Pedro Knigge.</p>
+      </details>
+      <details>
+        <summary>Is this an official Cursor or poteto release?</summary>
+        <p>No. This repository is Pedro Knigge's public port of the Cursor pstack plugin (poteto / Lauren Tan). It is not a poteto or Cursor release. The upstream plugin is not an official public GitHub repo yet. Skill text keeps poteto and pstack meaning.</p>
+      </details>
+      <details>
+        <summary>How does the pstack router work?</summary>
+        <p>Use /pstack or /ps when you have not named a leaf. Use /ps-&lt;slug&gt; when you have. On fx, invoke $pstack or $ps-&lt;slug&gt;. The parent lists every ps-* skill and when to use it. If you already named a leaf, run that leaf.</p>
+      </details>
+      <details>
+        <summary>Can I install it into one project?</summary>
+        <p>Yes. npx skills add pedroknigge/pstack-skills -g -y installs globally. Omit -g to install into the current repo only. ./install.sh --project installs under the current workspace.</p>
+      </details>
+      <details>
+        <summary>How do I update or remove it?</summary>
+        <p>Update a global install with npx skills update pstack-skills -g -y. Remove an install.sh copy with ./install.sh --uninstall.</p>
+      </details>
+      <details>
+        <summary>Which agents can load this pack?</summary>
+        <p>./install.sh writes every folder under skills/ once to .agents/skills, which fx reads. Claude Code gets an adapter symlink when Claude is present. Antigravity reads .agents/skills. Other harness folders are left alone.</p>
+      </details>
+      <details>
+        <summary>What does this pack not include?</summary>
+        <p>This pack does not ship Cursor /create-skill or cursor-team-kit skills. poteto-agent and Comment Sicko are Cursor plugin subagents, not folders in this pack. Several workflow skills name Cursor Task subagents and other Cursor-only steps.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>pstack-skills 0.0.6 (2026-12-19). MIT licensed. Public port by Pedro Knigge. Not an official poteto or Cursor release.</p>
+      <ul>
+        <li><a href="https://github.com/pedroknigge/pstack-skills">Repository</a></li>
+        <li><a href="https://github.com/pedroknigge/pstack-skills#readme">Documentation</a></li>
+        <li><a href="https://github.com/pedroknigge/pstack-skills/releases">GitHub Releases</a></li>
+        <li><a href="https://github.com/pedroknigge/pstack-skills/blob/main/LICENSE">License</a></li>
+        <li><a href="llms.txt">llms.txt</a></li>
+        <li><a href="llms-full.txt">llms-full.txt</a></li>
+      </ul>
+      <p>Related projects documented in this pack:</p>
+      <ul>
+        <li><a href="https://pedroknigge.github.io/orderfield/">Orderfield</a></li>
+        <li><a href="https://www.arkgate.online/">ArkGate</a></li>
+        <li><a href="https://pedroknigge.github.io/documentation-manager/">Documentation Manager</a></li>
+        <li><a href="https://pedroknigge.github.io/vibe-proof-auditor/">Vibe-Proof Auditor</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

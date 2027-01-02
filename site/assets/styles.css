@@ -1,0 +1,284 @@
+:root {
+  --bg: #000000;
+  --surface: #111111;
+  --border: #262626;
+  --text: #ededed;
+  --muted: #a1a1a1;
+  --link: #79c0ff;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --max: 52rem;
+  --pad: clamp(1rem, 4vw, 1.75rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -3rem;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.4rem 0.7rem;
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 0.6rem;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--pad), var(--max));
+  margin-inline: auto;
+}
+
+header.site {
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+}
+
+header.site .wrap,
+nav.site {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  align-items: center;
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+nav.site a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav.site a:hover,
+nav.site a:focus {
+  color: var(--text);
+}
+
+main {
+  padding: 2.2rem 0 3rem;
+}
+
+section {
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--border);
+}
+
+section.hero {
+  border-top: 0;
+  padding-top: 0.4rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 0.9rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.8rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1.1rem 0 0.45rem;
+}
+
+.lede,
+.note,
+.muted {
+  color: var(--muted);
+}
+
+.lede {
+  font-size: 1.12rem;
+  margin-bottom: 1rem;
+}
+
+.banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.cmd {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+  align-items: stretch;
+  margin: 0.8rem 0 1rem;
+}
+
+pre,
+code {
+  font-family: var(--mono);
+}
+
+pre {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+code {
+  font-size: 0.92em;
+}
+
+button.copy {
+  display: none;
+  font-family: var(--font);
+  background: var(--text);
+  color: var(--bg);
+  border: 0;
+  min-width: 5.6rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+html.js button.copy {
+  display: inline-block;
+  align-self: center;
+  height: 2.75rem;
+}
+
+button.copy:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.1rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+ol.steps {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.skill-group {
+  margin-top: 0.9rem;
+}
+
+.skill-group ul {
+  columns: 1;
+}
+
+details {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.75rem 0.95rem;
+  margin: 0.55rem 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+details p {
+  margin-top: 0.55rem;
+  color: var(--muted);
+}
+
+footer.site {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0 2.2rem;
+  color: var(--muted);
+}
+
+footer.site .wrap {
+  display: grid;
+  gap: 0.7rem;
+}
+
+footer.site ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+
+@media (min-width: 720px) {
+  .skill-group ul {
+    columns: 2;
+  }
+}
