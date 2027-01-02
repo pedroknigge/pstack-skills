@@ -13,7 +13,17 @@ Do not strip license or attribution from skill text.
 
 ## Install
 
-Install for every detected agent, in all projects:
+Paste this into your coding agent:
+
+```
+Install the pstack-skills pack from https://github.com/pedroknigge/pstack-skills.
+Follow skill install contract v1: write one real copy of each skill under .agents/skills
+(folder name = frontmatter name), add a Claude Code adapter symlink only when Claude is
+present, and write nothing under .fx/skills or other harness skill folders.
+Then run ./install.sh doctor and report the result. Do not publish, tag, or file an issue.
+```
+
+Per-platform commands:
 
 ```bash
 npx skills add pedroknigge/pstack-skills -g -y
@@ -21,15 +31,20 @@ npx skills add pedroknigge/pstack-skills -g -y
 
 `-g` installs globally. Omit `-g` to install into the current repo only. `-y` skips prompts.
 
-`./install.sh` copies every folder under `skills/` into each agent skill directory that exists on this machine. The default scope is your home directory. It always writes `.agents/skills`, which [fx](https://fx.sh/docs/capabilities/skills) reads (`~/.agents/skills` globally, `.agents/skills` in a project).
+`./install.sh` writes every folder under `skills/` once to `.agents/skills`, which [fx](https://fx.sh/docs/capabilities/skills) reads (`~/.agents/skills` globally, `.agents/skills` in a project). Claude Code does not read `.agents/skills`, so the installer adds `~/.claude/skills/<name>` → `../../.agents/skills/<name>` when Claude is present. Other harness folders are left alone. The default scope is your home directory.
 
 ```bash
 ./install.sh
 ./install.sh --project
 ./install.sh --uninstall
+./install.sh doctor
+./install.sh doctor --fix
+./install.sh doctor --json
 ```
 
-Antigravity needs the agent names on the command:
+`./install.sh doctor` is a dry run: it lists canonical copies, Claude adapters, duplicate copies, legacy copies, broken links, and foreign folders, and writes nothing. Exit 0 means clean, 1 means findings, 2 means a usage error. `./install.sh doctor --fix` moves owned duplicate, legacy, redundant, and broken paths into `~/.agents/.skill-trash/<YYYYmmdd-HHMMSS>/` (project: `.agents/.skill-trash/<YYYYmmdd-HHMMSS>/`). Restore a moved path by copying or moving it back from that trash folder. Foreign folders (different frontmatter `name`, or no `SKILL.md`) are never touched.
+
+Antigravity reads `.agents/skills`. The registry form that names those agents is:
 
 ```bash
 npx skills add pedroknigge/pstack-skills -g -y -a antigravity -a antigravity-cli

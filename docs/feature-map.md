@@ -4,7 +4,7 @@ Proofs `scripts/verify-pack.sh` runs. One PASS, FAIL, or SKIP line per row. Outp
 
 | Feature | How the user reaches it | What proves it works |
 |---|---|---|
-| Global install into every agent dir that exists | `./install.sh` | `HOME=$TMP ./install.sh --global` with `.agents` `.claude` `.grok` `.cursor` `.gemini`. 61 skills, counted from `skills/*/SKILL.md`. Each installed description starts with `v$(cat VERSION)`. `ps-poteto-mode/worker.md` is present. No `test/` or `tests/` directory is installed. The log names fx and `$pstack`. `~/.fx/skills` is not written, so fx sees one copy of each name. |
+| Global install writes one real copy per skill | `./install.sh` | `HOME=$TMP ./install.sh --global` with `.agents` `.claude` `.grok` `.cursor` `.gemini`. 61 skills, counted from `skills/*/SKILL.md`. Each canonical folder is a real directory under `.agents/skills`. Each installed description starts with `v$(cat VERSION)`. `ps-poteto-mode/worker.md` is present. No `test/` or `tests/` directory is installed. `.claude/skills/<name>` is a symlink to the canonical folder. No pack name is written under `.grok/skills`, `.cursor/skills`, `.gemini/skills`, or `.fx/skills`. The log names fx and `$pstack`. |
 | Registry install | `npx skills add pedroknigge/pstack-skills -g -y` | SKIP — not run offline |
 | Router lists and routes to every `ps-*` leaf | `/pstack`, `/ps` | `python3 scripts/check-pack.py` exits 0 |
 | Issue dry-run targets this repo; children cannot submit | `scripts/ps-issue.sh` | `--dry-run` prints `pedroknigge/pstack-skills` and no other repo. `PS_CHILD=1` or `OF_CHILD=1` without `--dry-run` exits non-zero. |
