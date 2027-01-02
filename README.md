@@ -1,5 +1,7 @@
 # pstack-skills
 
+Website: [https://pedroknigge.github.io/pstack-skills/](https://pedroknigge.github.io/pstack-skills/)
+
 pstack-skills is an installable Agent Skills pack. The parent router is `pstack`. Each leaf folder is `ps-*`.
 Upstream origin is the **Cursor pstack plugin** (poteto / Lauren Tan).
 That plugin is not an official public GitHub repo yet.
