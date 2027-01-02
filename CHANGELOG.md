@@ -8,6 +8,7 @@ Versioning: patch bumps `0.0.1` → `0.0.99`, then `0.1.0`.
 
 ### Added
 
+- Skill install contract v1: `./install.sh` writes one real copy per skill under `.agents/skills`, a Claude Code adapter symlink when Claude is present, and `./install.sh doctor` / `doctor --fix`. Legacy copies move to `.agents/.skill-trash/`. Vendored placement module: `skill-place.sh`.
 - fx (Vercel, stable 0.0.21) reads the `.agents/skills` tree that `./install.sh` already writes. Install messages name fx and `$pstack`. Sibling detection also scans `.fx/skills` and `~/.fx/skills`. README documents `$pstack` / `$ps-<slug>` and Cursor-only gaps (Task subagents, model rules, AskQuestion). Upstream poteto attribution stays on the skill text.
 
 ## [0.0.6] — 2026-12-19

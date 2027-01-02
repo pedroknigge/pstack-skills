@@ -15,6 +15,7 @@ Do **not** SSH to those machines from a cloud agent. Pedro (or Pstacky on a Mac 
    npx skills add pedroknigge/pstack-skills -g -y
    # AGY / antigravity gap:
    ./install.sh
+   ./install.sh doctor
    # or:
    npx skills add pedroknigge/pstack-skills -g -y -a antigravity -a antigravity-cli
    ```

@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# Install the pstack-skills pack (parent pstack + every ps-* leaf)
-# into detected agent skill dirs.
-# `npx skills add pedroknigge/pstack-skills -g -y` is the primary path;
-# this script covers ~/.agents/skills (Cursor, fx, and other Agent Skills
-# hosts) plus Claude, Grok, and Gemini/AGY trees. fx 0.0.21 reads
-# ~/.agents/skills and ~/.fx/skills; this script writes ~/.agents/skills
-# only, so a second copy under ~/.fx/skills would make $pstack load neither.
+# Install the pstack-skills pack (parent pstack + every ps-* leaf).
+# `npx skills add pedroknigge/pstack-skills -g -y` is the primary path.
+# This script writes one real copy per skill under .agents/skills and a
+# Claude Code adapter symlink when Claude is present. fx reads .agents/skills;
+# a second copy under .fx/skills would make $pstack load neither.
 set -euo pipefail
 
 REPO_URL="${PSTACK_SKILLS_REPO:-https://github.com/pedroknigge/pstack-skills.git}"
@@ -14,37 +12,65 @@ PACK_NAME="pstack-skills"
 SRC="$(cd "$(dirname "$0")" 2>/dev/null && pwd || true)"
 cleanup_src=""
 MODE="global"
+ROOT_OVERRIDE=""
 UNINSTALL=0
-copied=0
-removed=0
+DOCTOR=0
+DOCTOR_FIX=0
+DOCTOR_JSON=0
 
 usage() {
   cat <<EOF
-Usage: ./install.sh [--global|--project] [--uninstall] [--help]
+Usage: ./install.sh [--global|--project|--root PATH] [--uninstall] [--help]
+       ./install.sh doctor [--global|--project|--root PATH] [--fix] [--json]
 
   --global     Install under \$HOME (default)
   --project    Install under the current workspace
-  --uninstall  Remove installed copies from the chosen scope
+  --root PATH  Project-style scope under PATH
+  --uninstall  Remove canonical copies, Claude adapters, and owned legacy copies
 
-Copies every folder in skills/ (pstack parent + ps-* leaves, including
-parent references/ and scripts/) into each detected agent skill directory.
-Always writes .agents/skills, which fx reads. Invoke in fx with \$pstack
-or \$ps-<slug>. Idempotent: destination folders are replaced.
+  doctor       Dry-run scan for duplicate and legacy copies (writes nothing)
+  doctor --fix Move owned duplicates and legacy copies into .agents/.skill-trash
+  doctor --json  Machine-readable doctor report
+
+Writes every folder in skills/ (pstack parent + ps-* leaves) to .agents/skills.
+Claude Code gets an adapter symlink. Other harness folders are not written.
+fx reads .agents/skills; invoke with \$pstack or \$ps-<slug>.
+Idempotent: a second install leaves the same tree. Ends with legacy cleanup
+for this pack's skill names only.
 EOF
 }
+
+if [[ "${1:-}" == "doctor" ]]; then
+  DOCTOR=1
+  shift
+fi
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --global) MODE="global"; shift ;;
     --project) MODE="project"; shift ;;
+    --root)
+      [[ $# -ge 2 ]] || { echo "--root needs a path" >&2; usage; exit 2; }
+      MODE="project"
+      ROOT_OVERRIDE="$2"
+      shift 2
+      ;;
     --uninstall) UNINSTALL=1; shift ;;
+    --fix) DOCTOR_FIX=1; shift ;;
+    --json) DOCTOR_JSON=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "unknown arg: $1" >&2; usage; exit 2 ;;
   esac
 done
 
+if [[ "$DOCTOR" -eq 0 && ( "$DOCTOR_FIX" -eq 1 || "$DOCTOR_JSON" -eq 1 ) ]]; then
+  echo "--fix and --json require doctor" >&2
+  usage
+  exit 2
+fi
+
 have_local() {
-  [[ -n "${SRC}" && -f "${SRC}/skills/pstack/SKILL.md" && -d "${SRC}/skills" ]]
+  [[ -n "${SRC}" && -f "${SRC}/skills/pstack/SKILL.md" && -d "${SRC}/skills" && -f "${SRC}/skill-place.sh" ]]
 }
 
 if ! have_local; then
@@ -55,11 +81,25 @@ fi
 
 trap '[[ -n "$cleanup_src" ]] && rm -rf "$cleanup_src"' EXIT
 
-if [[ "$MODE" == "global" ]]; then
-  base="${HOME}"
+# shellcheck source=skill-place.sh
+source "${SRC}/skill-place.sh"
+
+place_args=()
+if [[ -n "$ROOT_OVERRIDE" ]]; then
+  place_args+=(--root "$ROOT_OVERRIDE")
+elif [[ "$MODE" == "project" ]]; then
+  place_args+=(--project)
 else
-  base="$(pwd)"
+  place_args+=(--global)
 fi
+if [[ "$DOCTOR_JSON" -eq 1 ]]; then
+  place_args+=(--json)
+fi
+if [[ "$DOCTOR_FIX" -eq 1 ]]; then
+  place_args+=(--fix)
+fi
+
+skill_place_configure "${place_args[@]}"
 
 skill_names() {
   local d
@@ -69,75 +109,6 @@ skill_names() {
   done
 }
 
-copy_skill() {
-  local name="$1" dest_parent="$2"
-  local dest="${dest_parent}/${name}"
-  mkdir -p "$dest_parent"
-  rm -rf "$dest"
-  mkdir -p "$dest"
-  if command -v rsync >/dev/null 2>&1; then
-    rsync -a --delete --exclude .git "${SRC}/skills/${name}/" "$dest/"
-  else
-    cp -R "${SRC}/skills/${name}/." "$dest/"
-    rm -rf "$dest/.git"
-  fi
-}
-
-remove_skill() {
-  local name="$1" dest_parent="$2"
-  local dest="${dest_parent}/${name}"
-  if [[ -e "$dest" || -L "$dest" ]]; then
-    rm -rf "$dest"
-    return 0
-  fi
-  return 1
-}
-
-# Print skill-parent dirs that should receive the whole pack.
-# Always: .agents/skills (Cursor, fx, and other Agent Skills hosts).
-# Also Claude, Grok, Cursor ~/.cursor/skills, Gemini, and AGY trees
-# when those hosts exist. Do not also write ~/.fx/skills: fx treats
-# the same name in two roots as a duplicate, and $name then loads neither.
-skill_parents() {
-  if [[ "$MODE" == "global" ]]; then
-    printf '%s\n' "${base}/.agents/skills"
-    if command -v claude >/dev/null 2>&1 || [[ -d "${base}/.claude" ]]; then
-      printf '%s\n' "${base}/.claude/skills"
-    fi
-    if command -v grok >/dev/null 2>&1 || [[ -d "${base}/.grok" ]]; then
-      printf '%s\n' "${base}/.grok/skills"
-    fi
-    if command -v cursor >/dev/null 2>&1 || [[ -d "${base}/.cursor" ]]; then
-      printf '%s\n' "${base}/.cursor/skills"
-    fi
-    if command -v gemini >/dev/null 2>&1 || [[ -d "${base}/.gemini" ]]; then
-      printf '%s\n' "${base}/.gemini/skills"
-    fi
-    if command -v agy >/dev/null 2>&1 || [[ -d "${base}/.gemini/config/skills" ]]; then
-      printf '%s\n' "${base}/.gemini/config/skills"
-    fi
-    if command -v agy >/dev/null 2>&1 || [[ -d "${base}/.gemini/antigravity-cli/skills" ]]; then
-      printf '%s\n' "${base}/.gemini/antigravity-cli/skills"
-    fi
-    if command -v agy >/dev/null 2>&1 || [[ -d "${base}/.gemini/antigravity/skills" ]]; then
-      printf '%s\n' "${base}/.gemini/antigravity/skills"
-    fi
-  else
-    printf '%s\n' "${base}/.agents/skills"
-    [[ -d "${base}/.claude" ]] && printf '%s\n' "${base}/.claude/skills"
-    [[ -d "${base}/.grok" || -f "${base}/.grok/config.toml" ]] && printf '%s\n' "${base}/.grok/skills"
-    [[ -d "${base}/.cursor" ]] && printf '%s\n' "${base}/.cursor/skills"
-    [[ -d "${base}/.gemini" ]] && printf '%s\n' "${base}/.gemini/skills"
-    [[ -d "${base}/.gemini/config/skills" ]] && printf '%s\n' "${base}/.gemini/config/skills"
-    [[ -d "${base}/.gemini/antigravity-cli/skills" ]] && printf '%s\n' "${base}/.gemini/antigravity-cli/skills"
-    [[ -d "${base}/.gemini/antigravity/skills" ]] && printf '%s\n' "${base}/.gemini/antigravity/skills"
-  fi
-}
-
-unique_parents() {
-  skill_parents | awk 'NF && !seen[$0]++'
-}
-
 names="$(skill_names)"
 if [[ -z "$names" ]]; then
   echo "no skills found under ${SRC}/skills" >&2
@@ -145,33 +116,42 @@ if [[ -z "$names" ]]; then
 fi
 skill_count=$(printf '%s\n' "$names" | grep -c . || true)
 
+NAME_ARR=()
+while IFS= read -r name; do
+  [[ -n "$name" ]] || continue
+  NAME_ARR+=("$name")
+done <<< "$names"
+
+if [[ "$DOCTOR" -eq 1 ]]; then
+  set +e
+  skill_place_doctor "${NAME_ARR[@]}"
+  rc=$?
+  set -e
+  exit "$rc"
+fi
+
 if [[ "$UNINSTALL" -eq 1 ]]; then
-  while IFS= read -r parent; do
-    [[ -n "$parent" ]] || continue
-    while IFS= read -r name; do
-      [[ -n "$name" ]] || continue
-      if remove_skill "$name" "$parent"; then
-        echo "removed ${parent}/${name}"
-        removed=$((removed + 1))
-      fi
-    done <<< "$names"
-  done < <(unique_parents)
-  echo "removed ${removed} skill dir(s) (${skill_count} skills in pack)"
+  removed=0
+  while IFS= read -r name; do
+    [[ -n "$name" ]] || continue
+    skill_place_uninstall "$name"
+    removed=$((removed + 1))
+  done <<< "$names"
+  echo "removed ${removed} skill(s) (${skill_count} skills in pack)"
   exit 0
 fi
 
-while IFS= read -r parent; do
-  [[ -n "$parent" ]] || continue
-  mkdir -p "$parent"
-  while IFS= read -r name; do
-    [[ -n "$name" ]] || continue
-    copy_skill "$name" "$parent"
-    copied=$((copied + 1))
-  done <<< "$names"
-  echo "installed ${skill_count} skills → ${parent}"
-done < <(unique_parents)
+copied=0
+while IFS= read -r name; do
+  [[ -n "$name" ]] || continue
+  skill_place_install "${SRC}/skills/${name}" "$name"
+  copied=$((copied + 1))
+done <<< "$names"
 
-echo "copied ${copied} skill dir(s) (${skill_count} skills × destinations)"
+base="${SKILL_PLACE_ROOT}"
+echo "installed ${copied} skill(s) → ${base}/.agents/skills"
 echo "generic: ${base}/.agents/skills/{pstack,ps-*}"
+echo "claude: adapter ${base}/.claude/skills/<name> -> ../../.agents/skills/<name> when Claude is present"
 echo "fx: reads ${base}/.agents/skills; invoke with \$pstack or \$ps-<slug>"
+echo "doctor: ./install.sh doctor"
 echo "or: npx skills add pedroknigge/${PACK_NAME} -g -y"

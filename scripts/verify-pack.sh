@@ -75,8 +75,8 @@ on_exit() {
 trap on_exit EXIT
 
 prove_install() {
-  local home="$SCRATCH/home" log="$SCRATCH/install.log" name extra found
-  local -a parents=() causes=()
+  local home="$SCRATCH/home" log="$SCRATCH/install.log"
+  local -a causes=()
   local audit audit_rc=0 install_rc=0
   mkdir -p "$home/.agents" "$home/.claude" "$home/.grok" "$home/.cursor" "$home/.gemini"
   if ! HOME="$home" "$ROOT/install.sh" --global >"$log" 2>&1; then
@@ -86,26 +86,17 @@ prove_install() {
     fail "global install: install.sh exited ${install_rc}: $(tr '\n' ' ' <"$log") -> fix: ./install.sh --global must succeed when HOME contains .agents .claude .grok .cursor .gemini"
     return
   fi
-  for name in .agents .claude .grok .cursor .gemini; do
-    parents+=("$home/$name/skills")
-  done
-  while IFS= read -r extra; do
-    [[ -n "$extra" ]] || continue
-    found=0
-    for name in "${parents[@]}"; do
-      [[ "$name" == "$extra" ]] && found=1
-    done
-    [[ "$found" -eq 1 ]] || parents+=("$extra")
-  done < <(find "$home" -type d -name skills | sort)
-  audit="$(python3 - "$VERSION" "$EXPECTED_SKILLS" "$ROOT/skills" "${parents[@]}" 2>&1 <<'PY'
+  audit="$(python3 - "$VERSION" "$EXPECTED_SKILLS" "$ROOT/skills" "$home" 2>&1 <<'PY'
 import importlib.util
+import os
 import sys
 from pathlib import Path
 
-version, expected_n, skills_dir, *parents = sys.argv[1:]
+version, expected_n, skills_dir, home = sys.argv[1:]
 expected_n = int(expected_n)
 skills = Path(skills_dir)
 root = skills.parent
+home = Path(home)
 checker = root / "scripts" / "check-pack.py"
 spec = importlib.util.spec_from_file_location("check_pack", checker)
 mod = importlib.util.module_from_spec(spec)
@@ -122,53 +113,39 @@ if len(source) != expected_n:
         f"-> fix: keep parent pstack plus every ps-* leaf, or change EXPECTED_SKILLS "
         f"in scripts/verify-pack.sh and the {expected_n} in docs/feature-map.md together"
     )
-source_set = set(source)
-for raw in parents:
-    parent = Path(raw)
-    label = f"{parent.parent.name}/skills"
-    if not parent.is_dir():
-        problems.append(
-            f"{label} was not created -> fix: install.sh skill_parents must install "
-            f"there when ~/{parent.parent.name} exists"
-        )
-        continue
+
+canon = home / ".agents" / "skills"
+if not canon.is_dir():
+    problems.append(
+        ".agents/skills was not created -> fix: install.sh must write one real copy per skill under ~/.agents/skills"
+    )
+else:
     got = sorted(
-        p.name for p in parent.iterdir() if p.is_dir() and (p / "SKILL.md").is_file()
+        p.name for p in canon.iterdir() if p.is_dir() and not p.is_symlink() and (p / "SKILL.md").is_file()
     )
     if got != source:
-        missing = [name for name in source if name not in got]
-        extra = [name for name in got if name not in source_set]
-        detail = []
-        if missing:
-            detail.append("missing " + ", ".join(missing))
-        if extra:
-            detail.append("unexpected " + ", ".join(extra))
         problems.append(
-            f"{label} does not match skills/ ({'; '.join(detail) or 'count mismatch'}) "
-            "-> fix: install.sh must copy every skills/<name>/ directory that contains SKILL.md"
+            ".agents/skills does not match skills/ -> fix: install.sh must copy every skills/<name>/ directory that contains SKILL.md"
         )
-    bare = sorted(
-        p.name for p in parent.iterdir() if p.is_dir() and not (p / "SKILL.md").is_file()
-    )
-    if bare:
-        problems.append(
-            f"{label} has non-skill dirs {', '.join(bare)} -> fix: install.sh must copy only skill folders"
-        )
-    worker = parent / "ps-poteto-mode" / "worker.md"
+    worker = canon / "ps-poteto-mode" / "worker.md"
     if not worker.is_file():
         problems.append(
-            f"{label}/ps-poteto-mode/worker.md is missing -> fix: keep skills/ps-poteto-mode/worker.md and let install.sh copy it"
+            ".agents/skills/ps-poteto-mode/worker.md is missing -> fix: keep skills/ps-poteto-mode/worker.md and let install.sh copy it"
         )
-    for hit in parent.rglob("*"):
+    for hit in canon.rglob("*"):
         if hit.is_dir() and hit.name in {"test", "tests"}:
             problems.append(
-                f"{label} installed {hit.relative_to(parent)} -> fix: move that suite to tests/upstream-<skill>/ and do not ship it under skills/"
+                f".agents/skills installed {hit.relative_to(canon)} -> fix: move that suite to tests/upstream-<skill>/ and do not ship it under skills/"
             )
-    for skill_dir in parent.iterdir():
-        md = skill_dir / "SKILL.md"
-        if not skill_dir.is_dir() or not md.is_file():
+    for name in source:
+        skill_dir = canon / name
+        if skill_dir.is_symlink() or not skill_dir.is_dir():
+            problems.append(
+                f".agents/skills/{name} is not a real folder -> fix: canonical copies must be real directories"
+            )
             continue
-        rel = f"{label}/{skill_dir.name}/SKILL.md"
+        md = skill_dir / "SKILL.md"
+        rel = f".agents/skills/{name}/SKILL.md"
         try:
             data, err = mod.parse_frontmatter(md.read_text(encoding="utf-8"))
         except (OSError, UnicodeError) as exc:
@@ -188,6 +165,47 @@ for raw in parents:
                 f"{rel} description does not start with {prefix} (got {shown[:80]!r}) "
                 f"-> fix: prefix the source description with {prefix} and reinstall"
             )
+
+claude = home / ".claude" / "skills"
+if not claude.is_dir():
+    problems.append(
+        ".claude/skills was not created -> fix: when ~/.claude exists, install.sh must write a Claude adapter symlink per skill"
+    )
+else:
+    for name in source:
+        adapter = claude / name
+        target = canon / name
+        if not adapter.is_symlink():
+            problems.append(
+                f".claude/skills/{name} is not a symlink -> fix: Claude Code gets one adapter symlink to ../../.agents/skills/{name}"
+            )
+            continue
+        resolved = adapter.resolve()
+        if resolved != target.resolve():
+            problems.append(
+                f".claude/skills/{name} does not resolve to .agents/skills/{name} -> fix: point the Claude adapter at the canonical copy"
+            )
+
+forbidden = [
+    home / ".grok" / "skills",
+    home / ".cursor" / "skills",
+    home / ".gemini" / "skills",
+    home / ".gemini" / "config" / "skills",
+    home / ".gemini" / "antigravity-cli" / "skills",
+    home / ".gemini" / "antigravity" / "skills",
+    home / ".fx" / "skills",
+    home / ".codex" / "skills",
+]
+for parent in forbidden:
+    if not parent.exists():
+        continue
+    for name in source:
+        hit = parent / name
+        if hit.exists() or hit.is_symlink():
+            problems.append(
+                f"{hit.relative_to(home)} exists -> fix: do not write pack copies or links outside .agents/skills and the Claude adapter"
+            )
+
 for item in problems:
     print(item)
 sys.exit(1 if problems else 0)
